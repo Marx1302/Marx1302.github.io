@@ -1,314 +1,351 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR" data-lang="pt" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leonardo Marx | Engenheiro de Sistemas e Redes • Segurança & Automação</title>
-    <meta name="description" content="Portfólio de Leonardo Marx, Engenheiro de Sistemas e Redes especializado em segurança, automação com Python, infraestrutura VMware e ambientes híbridos.">
-    
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    <title>Leonardo Marx | SRE • Network Engineer • Cloud & IaC</title>
+    <meta name="description" content="Leonardo Marx: SRE e Network Engineer. CI/CD em Google Cloud Run, migração AWS para cloud privada, Network as Code com Ansible e observabilidade em redes de 200+ unidades.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <meta property="og:title" content="Leonardo Marx | Engenheiro de Sistemas e Redes">
-    <meta property="og:description" content="Conheça projetos em segurança proativa, automação de infraestrutura e gestão de sistemas complexos.">
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/21274305?v=4">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="Leonardo Marx | SRE • Network Engineer • Cloud & IaC">
+    <meta property="og:description" content="Cases reais de plataforma, cloud, redes e observabilidade.">
+    <meta property="og:image" content="https://github.com/Marx1302.png">
     <meta property="og:url" content="https://marx1302.github.io/">
     <meta property="og:type" content="website">
 
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
         .gradient-text {
             background: linear-gradient(to right, #a78bfa, #818cf8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
-        .lang-switch button.active {
-            color: #a78bfa;
-            font-weight: 700;
-        }
+        /* i18n: cada texto existe em PT e EN; o idioma ativo fica na <html> */
+        html[data-lang="pt"] [lang="en"] { display: none !important; }
+        html[data-lang="en"] [lang="pt"] { display: none !important; }
+        .lang-switch button[aria-pressed="true"] { color: #a78bfa; font-weight: 700; }
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .chev { transform: rotate(90deg); }
+        pre { white-space: pre; overflow-x: auto; }
     </style>
 </head>
 <body class="bg-gray-900 text-gray-300 antialiased">
 
-    <!-- ===== Header ===== -->
-    <header class="bg-gray-900/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-gray-800/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex-shrink-0">
-                    <a href="#home" class="text-xl font-bold text-gray-100 hover:text-white transition-colors">Leonardo Marx</a>
-                </div>
-                <nav class="hidden md:flex items-center space-x-6">
-                    <a href="#sobre" class="text-gray-300 hover:text-violet-400 transition-colors" data-lang-key="nav_about">Sobre</a>
-                    <a href="#projetos" class="text-gray-300 hover:text-violet-400 transition-colors" data-lang-key="nav_projects">Projetos</a>
-                    <a href="#experiencia" class="text-gray-300 hover:text-violet-400 transition-colors" data-lang-key="nav_experience">Experiência</a>
-                    <div class="lang-switch flex items-center space-x-2 text-sm font-medium text-gray-400">
-                        <button data-lang="pt" class="hover:text-white transition-colors">PT</button>
-                        <span>/</span>
-                        <button data-lang="en" class="hover:text-white transition-colors">EN</button>
-                    </div>
-                    <a href="#contato" class="bg-violet-600 hover:bg-violet-700 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-105" data-lang-key="nav_contact">Contato</a>
-                </nav>
-                <div class="md:hidden">
-                    <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-                    </button>
-                </div>
+<header class="bg-gray-900/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-gray-800/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+        <a href="#home" class="text-xl font-bold text-gray-100 hover:text-white">Leonardo Marx</a>
+        <nav class="hidden md:flex items-center space-x-6">
+            <a href="#cases" class="hover:text-violet-400">Cases</a>
+            <a href="#experiencia" class="hover:text-violet-400"><span lang="pt">Experiência</span><span lang="en">Experience</span></a>
+            <a href="#skills" class="hover:text-violet-400">Skills</a>
+            <div class="lang-switch flex items-center space-x-2 text-sm text-gray-400">
+                <button data-set-lang="pt" aria-pressed="true" class="hover:text-white">PT</button><span>/</span><button data-set-lang="en" aria-pressed="false" class="hover:text-white">EN</button>
+            </div>
+            <a href="#contato" class="bg-violet-600 hover:bg-violet-700 text-white font-medium py-2 px-4 rounded-lg"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
+        </nav>
+        <button id="menu-btn" class="md:hidden text-gray-300" aria-label="Menu">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+    </div>
+    <div id="menu" class="hidden md:hidden bg-gray-900 px-4 pb-4 text-center space-y-1">
+        <a href="#cases" class="block py-2">Cases</a>
+        <a href="#experiencia" class="block py-2"><span lang="pt">Experiência</span><span lang="en">Experience</span></a>
+        <a href="#skills" class="block py-2">Skills</a>
+        <a href="#contato" class="block bg-violet-600 text-white rounded-md py-3"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
+        <div class="lang-switch flex justify-center space-x-2 text-sm text-gray-400 pt-3">
+            <button data-set-lang="pt" aria-pressed="true">PT</button><span>/</span><button data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section id="home" class="pt-32 pb-16 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <img src="https://github.com/Marx1302.png" alt="Leonardo Marx" class="w-32 h-32 rounded-full mx-auto mb-6 border-4 border-violet-500 shadow-lg">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight gradient-text">Leonardo Marx</h1>
+            <p class="mt-4 text-xl md:text-2xl font-light text-gray-400">SRE • Network Engineer • Cloud (GCP/AWS) • IaC</p>
+            <p class="mt-6 text-lg text-gray-400 max-w-3xl mx-auto">
+                <span lang="pt">6+ anos entre NOC de operadora, redes corporativas de 200+ unidades e plataformas em cloud. Eu automatizo o que se repete, meço o que importa e provo que o deploy funcionou.</span>
+                <span lang="en">6+ years across ISP NOC, 200+ site corporate networks and cloud platforms. I automate what repeats, measure what matters and prove the deploy actually worked.</span>
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-3 text-sm">
+                <span class="bg-gray-800 border border-gray-700 rounded-full px-3 py-1">Cloud Run + GitHub Actions (OIDC)</span>
+                <span class="bg-gray-800 border border-gray-700 rounded-full px-3 py-1">AWS → <span lang="pt">cloud privada</span><span lang="en">private cloud</span></span>
+                <span class="bg-gray-800 border border-gray-700 rounded-full px-3 py-1">Ansible • RouterOS • Nautobot</span>
+                <span class="bg-gray-800 border border-gray-700 rounded-full px-3 py-1">BGP • OSPF • MPLS</span>
+                <span class="bg-gray-800 border border-gray-700 rounded-full px-3 py-1">Zabbix • Wazuh</span>
+            </div>
+            <div class="mt-8 flex justify-center gap-6">
+                <a href="https://github.com/Marx1302" target="_blank" rel="noopener" class="text-gray-400 hover:text-violet-400" aria-label="GitHub">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/leonardomarx/" target="_blank" rel="noopener" class="text-gray-400 hover:text-violet-400" aria-label="LinkedIn">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-gray-900">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
-                <a href="#sobre" class="block text-gray-300 hover:bg-gray-800 rounded-md px-3 py-2" data-lang-key="nav_about_mobile">Sobre</a>
-                <a href="#projetos" class="block text-gray-300 hover:bg-gray-800 rounded-md px-3 py-2" data-lang-key="nav_projects_mobile">Projetos</a>
-                <a href="#experiencia" class="block text-gray-300 hover:bg-gray-800 rounded-md px-3 py-2" data-lang-key="nav_experience_mobile">Experiência</a>
-                <a href="#contato" class="block bg-violet-600 text-white rounded-md px-3 py-3 mt-2" data-lang-key="nav_contact_mobile">Contato</a>
-                 <div class="lang-switch flex items-center justify-center space-x-2 text-sm font-medium text-gray-400 pt-4">
-                    <button data-lang="pt" class="hover:text-white transition-colors">PT</button>
-                    <span>/</span>
-                    <button data-lang="en" class="hover:text-white transition-colors">EN</button>
-                </div>
-            </div>
-        </div>
-    </header>
+    </section>
 
-    <main>
-        <!-- ===== Hero Section ===== -->
-        <section id="home" class="pt-32 pb-20 text-center flex flex-col justify-center min-h-screen">
-            <div class="max-w-4xl mx-auto px-4">
-                <img src="https://avatars.githubusercontent.com/u/21274305?v=4" alt="Foto de Leonardo Marx" class="w-32 h-32 rounded-full mx-auto mb-6 border-4 border-violet-500 shadow-lg">
-                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight gradient-text">Leonardo Marx</h1>
-                <p class="mt-4 text-xl md:text-2xl font-light text-gray-400" data-lang-key="hero_subtitle">Engenheiro de Sistemas e Redes • Segurança • Automação</p>
-                <div class="mt-8 flex justify-center space-x-6">
-                    <a href="https://github.com/Marx1302" target="_blank" class="text-gray-400 hover:text-violet-400 transition-transform duration-300 hover:scale-110">
-                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/leonardomarx/" target="_blank" class="text-gray-400 hover:text-violet-400 transition-transform duration-300 hover:scale-110">
-                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
-                    </a>
-                </div>
-            </div>
-        </section>
+    <!-- Cases -->
+    <section id="cases" class="py-16 bg-gray-800/40">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white">Cases</h2>
+            <p class="text-center text-gray-400 mt-3 max-w-2xl mx-auto">
+                <span lang="pt">Problemas reais que resolvi. Os repositórios são privados, então cada case traz arquitetura, decisões e trechos sanitizados.</span>
+                <span lang="en">Real problems I solved. Repositories are private, so each case shows architecture, decisions and sanitized snippets.</span>
+            </p>
 
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-            
-            <section id="sobre" class="py-16">
-                <h2 class="text-3xl font-bold text-center mb-8 gradient-text" data-lang-key="about_title">Sobre Mim</h2>
-                <div class="max-w-3xl mx-auto text-center text-lg leading-relaxed space-y-4">
-                    <p data-lang-key="about_p1">Engenheiro de Sistemas e Redes com 5 anos de experiência, apaixonado por construir e proteger infraestruturas resilientes. Meu foco é combinar expertise em redes, segurança e virtualização com o poder da automação para resolver problemas complexos e entregar resultados de alto impacto.</p>
-                    <p data-lang-key="about_p2">Com experiência prática em ambientes Windows e Linux, gestão de Active Directory e desenvolvimento de scripts em Python e Shell, busco desafios onde possa aplicar minhas habilidades para criar infraestruturas mais seguras, inteligentes e eficientes.</p>
-                </div>
-            </section>
+            <div class="mt-12 space-y-6">
 
-            <section id="projetos" class="py-16">
-                <h2 class="text-3xl font-bold text-center mb-12 gradient-text" data-lang-key="projects_title">Projetos em Destaque</h2>
-                <div class="space-y-16">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Case 1: Cloud Run -->
+                <details class="bg-gray-800 border border-gray-700 rounded-xl p-6 group" open>
+                    <summary class="flex items-start justify-between gap-4">
                         <div>
-                            <h3 class="text-2xl font-bold text-white mb-2" data-lang-key="p1_title">Sistema de Threat Intelligence com Honeypot</h3>
-                            <p class="text-violet-400 font-semibold mb-4" data-lang-key="p1_problem_label">Problema:</p>
-                            <p class="mb-4" data-lang-key="p1_problem_desc">O processo de bloqueio de IPs maliciosos era manual, reativo e ineficaz, exigindo atualização individual em múltiplos firewalls e deixando a rede vulnerável a novas ameaças.</p>
-                            <p class="text-violet-400 font-semibold mb-4" data-lang-key="p1_solution_label">Solução:</p>
-                            <p data-lang-key="p1_solution_desc">Desenvolvi um sistema automatizado que utiliza um honeypot para capturar atacantes, processa os dados com scripts, enriquece com listas públicas e distribui uma blacklist unificada para todos os firewalls da rede via API, reduzindo o tempo de resposta de horas para minutos.</p>
+                            <p class="text-xs uppercase tracking-wider text-violet-400 font-semibold">Platform • CI/CD • GCP</p>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mt-1">
+                                <span lang="pt">Plataforma de deploy em Cloud Run com verificação de versão</span>
+                                <span lang="en">Cloud Run deploy platform with version verification</span>
+                            </h3>
+                            <p class="text-gray-400 mt-1">Marx Soluções em Tecnologia • <span lang="pt">6+ aplicações em produção</span><span lang="en">6+ production apps</span></p>
                         </div>
-                        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                             <img src="https://placehold.co/600x400/0f172a/a78bfa?text=Honeypot System" alt="Honeypot System" class="w-full rounded-md shadow-lg">
+                        <span class="chev text-violet-400 text-2xl transition-transform">›</span>
+                    </summary>
+                    <div class="mt-6 grid md:grid-cols-2 gap-8">
+                        <div class="space-y-4 min-w-0">
+                            <div>
+                                <h4 class="font-semibold text-white"><span lang="pt">Problema</span><span lang="en">Problem</span></h4>
+                                <p><span lang="pt">Várias aplicações (ex: <a class="text-violet-400 hover:underline" href="https://chainsawfootball.com.br" target="_blank" rel="noopener">Chainsaw Football</a>, plataforma para clubes de futebol americano com Film Room com IA) precisavam ir para produção a cada push, sem chaves de cloud guardadas no CI e sem "achar" que o deploy deu certo.</span><span lang="en">Several apps (e.g. <a class="text-violet-400 hover:underline" href="https://chainsawfootball.com.br" target="_blank" rel="noopener">Chainsaw Football</a>, an American football club platform with an AI Film Room) had to ship on every push, with no cloud keys stored in CI and no guessing whether the deploy worked.</span></p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white"><span lang="pt">Solução</span><span lang="en">Solution</span></h4>
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li><span lang="pt">GitHub Actions autenticando no GCP via <b>OIDC / Workload Identity Federation</b>: nenhuma chave de service account no repositório.</span><span lang="en">GitHub Actions authenticating to GCP via <b>OIDC / Workload Identity Federation</b>: no service account keys in the repo.</span></li>
+                                    <li><span lang="pt">Imagem <b>imutável, tagueada pelo SHA</b> do commit no Artifact Registry.</span><span lang="en"><b>Immutable image tagged by commit SHA</b> in Artifact Registry.</span></li>
+                                    <li><span lang="pt"><b>Health check que prova a versão</b>: o pipeline só passa se <code class="mono">/api/health</code> devolver o mesmo SHA que foi buildado.</span><span lang="en"><b>Health check that proves the version</b>: the pipeline only passes if <code class="mono">/api/health</code> returns the same SHA that was built.</span></li>
+                                    <li><span lang="pt"><code class="mono">concurrency</code> impede dois deploys simultâneos no mesmo serviço.</span><span lang="en"><code class="mono">concurrency</code> prevents two deploys racing on the same service.</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white"><span lang="pt">Próximos passos (roadmap)</span><span lang="en">Next steps (roadmap)</span></h4>
+                                <p class="text-gray-400"><span lang="pt">Deploy com <code class="mono">--no-traffic</code> + promoção canary e rollback automático, gate de testes e scan de imagem (Trivy), infraestrutura em Terraform e SLOs no Cloud Monitoring.</span><span lang="en">Deploy with <code class="mono">--no-traffic</code> + canary promotion and automatic rollback, test and image scan gate (Trivy), Terraform for the infrastructure and SLOs in Cloud Monitoring.</span></p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 min-w-0">
+                            <!-- Diagrama do pipeline -->
+                            <div class="bg-gray-900 rounded-lg p-4 border border-gray-700 text-sm">
+                                <div class="flex flex-col gap-2">
+                                    <div class="rounded-md border border-gray-600 px-3 py-2">git push → <b>main</b></div>
+                                    <div class="text-center text-gray-500">↓</div>
+                                    <div class="rounded-md border border-violet-500/60 px-3 py-2">GitHub Actions ⇄ <b>OIDC</b> → GCP Workload Identity</div>
+                                    <div class="text-center text-gray-500">↓</div>
+                                    <div class="rounded-md border border-gray-600 px-3 py-2">docker build → Artifact Registry <span class="mono text-gray-400">:${sha}</span></div>
+                                    <div class="text-center text-gray-500">↓</div>
+                                    <div class="rounded-md border border-gray-600 px-3 py-2">Cloud Run <span lang="pt">nova revisão</span><span lang="en">new revision</span></div>
+                                    <div class="text-center text-gray-500">↓</div>
+                                    <div class="rounded-md border border-emerald-500/60 px-3 py-2">/api/health == ${sha} ? ✅ : ❌ fail</div>
+                                </div>
+                            </div>
+                            <pre class="mono text-xs bg-gray-950 border border-gray-700 rounded-lg p-4 text-gray-300"><span class="text-gray-500"># sanitized workflow excerpt</span>
+- name: Verify deployed version
+  run: |
+    for i in 1 2 3 4 5 6; do
+      V=$(curl -fsS "$URL/api/health" | jq -r .versao || true)
+      [ "$V" = "${{ github.sha }}" ] &amp;&amp; exit 0
+      sleep 10
+    done
+    echo "::error::health did not return ${{ github.sha }}"
+    exit 1</pre>
+                            <p class="text-sm text-gray-400">Stack: GitHub Actions, Workload Identity Federation, Artifact Registry, Cloud Run, Docker, Node.js. <span lang="pt">Também opero apps no Railway.</span><span lang="en">I also run apps on Railway.</span></p>
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 md:order-last">
-                             <img src="https://placehold.co/600x400/0f172a/a78bfa?text=Automação+de+VPN" alt="Fluxo de automação de VPN" class="w-full rounded-md shadow-lg">
-                        </div>
+                </details>
+
+                <!-- Case 2: AWS -> private cloud -->
+                <details class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <summary class="flex items-start justify-between gap-4">
                         <div>
-                            <h3 class="text-2xl font-bold text-white mb-2" data-lang-key="p2_title">Automação de Provisionamento OpenVPN</h3>
-                            <p class="text-violet-400 font-semibold mb-4" data-lang-key="p2_problem_label">Problema:</p>
-                            <p class="mb-4" data-lang-key="p2_problem_desc">A criação de novos usuários de VPN no pfSense era um processo manual, demorado e propenso a erros de configuração, impactando a agilidade da equipe.</p>
-                            <p class="text-violet-400 font-semibold mb-4" data-lang-key="p2_solution_label">Solução:</p>
-                            <p data-lang-key="p2_solution_desc">Criei um conjunto de scripts em Shell que automatiza todo o ciclo de vida do usuário, desde a criação no pfSense e a geração de certificados até a exportação do pacote de cliente, garantindo um provisionamento seguro e quase instantâneo.</p>
+                            <p class="text-xs uppercase tracking-wider text-violet-400 font-semibold">Cloud Migration • AWS • VMware</p>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mt-1">
+                                <span lang="pt">Migração de AWS (EC2/RDS) para cloud privada</span>
+                                <span lang="en">AWS (EC2/RDS) to private cloud migration</span>
+                            </h3>
+                            <p class="text-gray-400 mt-1">Optidata • <span lang="pt">clientes corporativos</span><span lang="en">corporate clients</span></p>
                         </div>
+                        <span class="chev text-violet-400 text-2xl transition-transform">›</span>
+                    </summary>
+                    <div class="mt-6 space-y-4">
+                        <p><span lang="pt"><b class="text-white">Problema:</b> empresas com workloads em AWS buscavam previsibilidade de custo e controle, levando EC2 e RDS para a cloud privada (VMware) da Optidata.</span><span lang="en"><b class="text-white">Problem:</b> companies running on AWS wanted cost predictability and control, moving EC2 and RDS workloads into Optidata's VMware private cloud.</span></p>
+                        <p><span lang="pt"><b class="text-white">O que eu fazia:</b> levantamento dos workloads, desenho de rede (VLANs, roteamento, VPN IPSec site-to-site), migração de instâncias e bancos, janela de cutover e validação pós-migração, com monitoramento dos túneis IPSec em dashboard próprio (React/Node.js).</span><span lang="en"><b class="text-white">What I did:</b> workload assessment, network design (VLANs, routing, site-to-site IPSec VPN), instance and database migration, cutover window and post-migration validation, with IPSec tunnels monitored on a custom dashboard (React/Node.js).</span></p>
+                        <p class="text-sm text-gray-400">Stack: AWS EC2, RDS, VMware vSphere, IPSec, pfSense, MikroTik.</p>
+                    </div>
+                </details>
+
+                <!-- Case 3: Network as Code -->
+                <details class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <summary class="flex items-start justify-between gap-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-violet-400 font-semibold">Network as Code • IaC</p>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mt-1">
+                                <span lang="pt">Provisionamento de roteadores de 200+ filiais com Ansible e Nautobot</span>
+                                <span lang="en">Router provisioning for 200+ branches with Ansible and Nautobot</span>
+                            </h3>
+                            <p class="text-gray-400 mt-1">Expresso São Miguel</p>
+                        </div>
+                        <span class="chev text-violet-400 text-2xl transition-transform">›</span>
+                    </summary>
+                    <div class="mt-6 space-y-4">
+                        <p><span lang="pt"><b class="text-white">Problema:</b> uma rede com mais de 200 unidades (filiais e agências) configurada à mão gera deriva de configuração e diagnósticos lentos.</span><span lang="en"><b class="text-white">Problem:</b> a 200+ site network (branches and agencies) configured by hand drifts and is slow to troubleshoot.</span></p>
+                        <p><span lang="pt"><b class="text-white">Solução:</b> playbooks Ansible para RouterOS (MikroTik) padronizando o provisionamento dos roteadores, com o Nautobot (DCIM/IPAM) como fonte da verdade sincronizada com a rede, e scripts Python/Shell eliminando tarefas repetitivas.</span><span lang="en"><b class="text-white">Solution:</b> Ansible playbooks for RouterOS (MikroTik) standardizing router provisioning, with Nautobot (DCIM/IPAM) as the source of truth synced with the network, plus Python/Shell scripts removing repetitive work.</span></p>
+                        <p class="text-sm text-gray-400">Stack: Ansible, RouterOS, Nautobot, Python, Shell.</p>
+                    </div>
+                </details>
+
+                <!-- Case 4: Observability + security at scale -->
+                <details class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <summary class="flex items-start justify-between gap-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-violet-400 font-semibold">Observability • Security</p>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mt-1">
+                                <span lang="pt">Observabilidade e hardening em escala</span>
+                                <span lang="en">Observability and hardening at scale</span>
+                            </h3>
+                            <p class="text-gray-400 mt-1">Expresso São Miguel</p>
+                        </div>
+                        <span class="chev text-violet-400 text-2xl transition-transform">›</span>
+                    </summary>
+                    <div class="mt-6 space-y-4">
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><span lang="pt">Zabbix evoluído com templates, triggers, mapas e dashboards de NOC para visão consolidada da rede; MikroTik monitorado via SNMP.</span><span lang="en">Evolved Zabbix with templates, triggers, maps and NOC dashboards for a consolidated network view; MikroTik monitored via SNMP.</span></li>
+                            <li><span lang="pt">Monitoramento de qualidade de chamadas VoIP integrado ao PABX corporativo.</span><span lang="en">VoIP call-quality monitoring integrated with the corporate PBX.</span></li>
+                            <li><span lang="pt">EDR e Wazuh distribuídos para toda a frota via Ansible; servidores Rocky Linux endurecidos com CIS benchmarks (OpenSCAP) e acompanhamento de CVEs.</span><span lang="en">EDR and Wazuh rolled out fleet-wide via Ansible; Rocky Linux servers hardened against CIS benchmarks (OpenSCAP) with CVE tracking.</span></li>
+                            <li><span lang="pt">Operação e troubleshooting de workloads Docker/Kubernetes.</span><span lang="en">Operating and troubleshooting Docker/Kubernetes workloads.</span></li>
+                        </ul>
+                        <p class="text-sm text-gray-400">Stack: Zabbix, SNMP, Wazuh, Ansible, OpenSCAP, Rocky Linux, Docker, Kubernetes.</p>
+                    </div>
+                </details>
+
+                <!-- Case 5 + 6 compact -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                        <p class="text-xs uppercase tracking-wider text-violet-400 font-semibold">Security Automation</p>
+                        <h3 class="text-xl font-bold text-white mt-1">Threat Intelligence <span lang="pt">com honeypot</span><span lang="en">with honeypot</span></h3>
+                        <p class="mt-3"><span lang="pt">Honeypots MikroTik combinados com listas públicas (SERPRO, Spamhaus) geram uma blacklist unificada distribuída aos firewalls via API. O bloqueio deixou de ser manual e o tempo de resposta caiu de horas para minutos.</span><span lang="en">MikroTik honeypots combined with public lists (SERPRO, Spamhaus) produce a unified blacklist pushed to firewalls via API. Blocking stopped being manual and response time went from hours to minutes.</span></p>
+                        <p class="text-sm text-gray-400 mt-3">Optidata</p>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                        <p class="text-xs uppercase tracking-wider text-violet-400 font-semibold">Automation</p>
+                        <h3 class="text-xl font-bold text-white mt-1"><span lang="pt">Ciclo de vida de usuários OpenVPN</span><span lang="en">OpenVPN user lifecycle</span></h3>
+                        <p class="mt-3"><span lang="pt">Shell + EasyRSA + interface web automatizando criação, certificados e exportação do cliente no pfSense. Provisionamento de acesso caiu de minutos para segundos.</span><span lang="en">Shell + EasyRSA + a web UI automating creation, certificates and client export on pfSense. Access provisioning went from minutes to seconds.</span></p>
+                        <p class="text-sm text-gray-400 mt-3">Optidata</p>
                     </div>
                 </div>
-            </section>
-
-            <section id="experiencia" class="py-16">
-                <h2 class="text-3xl font-bold text-center mb-12 gradient-text" data-lang-key="experience_title">Experiência Profissional</h2>
-                <div class="max-w-3xl mx-auto border-l-2 border-violet-500 pl-8 space-y-12">
-                    <div>
-                        <p class="text-sm text-gray-400" data-lang-key="exp1_date">FEV 2023 - PRESENTE</p>
-                        <h3 class="text-xl font-bold text-white mt-1" data-lang-key="exp1_title">Technical Network Analyst na Optidata</h3>
-                        <ul class="mt-2 list-disc list-inside text-gray-300 space-y-1">
-                            <li data-lang-key="exp1_li1">Arquitetura de soluções de segurança proativa, incluindo honeypots e sistemas de Threat Intelligence.</li>
-                            <li data-lang-key="exp1_li2">Gestão de ambientes Windows Server, Active Directory, LDAP e Radius para autenticação de serviços.</li>
-                            <li data-lang-key="exp1_li3">Automação de processos de infraestrutura com Python e Shell Script.</li>
-                            <li data-lang-key="exp1_li4">Desenvolvimento de dashboards de monitoramento full-stack (React, Node.js).</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-400" data-lang-key="exp2_date">FEV 2022 - JAN 2023</p>
-                        <h3 class="text-xl font-bold text-white mt-1" data-lang-key="exp2_title">Analista de Sistema na Mhnet Telecom</h3>
-                        <ul class="mt-2 list-disc list-inside text-gray-300 space-y-1">
-                            <li data-lang-key="exp2_li1">Desenvolvimento de automações em Python para otimização de processos internos.</li>
-                            <li data-lang-key="exp2_li2">Gerenciamento e análise de bases de dados PostgreSQL.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section id="contato" class="py-16 text-center">
-                 <h2 class="text-3xl font-bold gradient-text" data-lang-key="contact_title">Vamos conversar?</h2>
-                 <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto" data-lang-key="contact_desc">Estou buscando novos desafios e pronto para agregar valor à sua equipe. Entre em contato para discutirmos como minhas habilidades podem beneficiar sua empresa.</p>
-                 <div class="mt-8">
-                    <a href="mailto:nfl.leonardo@gmail.com" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg shadow-violet-500/30" data-lang-key="contact_button">
-                        Enviar Email
-                    </a>
-                 </div>
-            </section>
+            </div>
         </div>
-    </main>
+    </section>
 
-    <footer class="text-center py-8 mt-16 border-t border-gray-800">
-        <p class="text-gray-500" data-lang-key="footer_text">&copy; 2025 Leonardo Marx. Construído com HTML e Tailwind CSS.</p>
-    </footer>
+    <!-- Experience -->
+    <section id="experiencia" class="py-16">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white"><span lang="pt">Experiência</span><span lang="en">Experience</span></h2>
+            <ol class="mt-12 relative border-l-2 border-gray-700 space-y-10">
+                <li class="ml-6">
+                    <span class="absolute -left-[9px] mt-1.5 w-4 h-4 bg-violet-500 rounded-full"></span>
+                    <p class="text-sm text-violet-400 font-semibold"><span lang="pt">ATUAL</span><span lang="en">CURRENT</span></p>
+                    <h3 class="text-lg font-bold text-white"><span lang="pt">Fundador e responsável técnico</span><span lang="en">Founder & technical lead</span> • Marx Soluções em Tecnologia</h3>
+                    <p class="mt-1"><span lang="pt">Toda a parte técnica: arquitetura, CI/CD e operação de 6+ aplicações em Google Cloud Run e Railway.</span><span lang="en">All things technical: architecture, CI/CD and operations for 6+ apps on Google Cloud Run and Railway.</span></p>
+                </li>
+                <li class="ml-6">
+                    <span class="absolute -left-[9px] mt-1.5 w-4 h-4 bg-violet-500 rounded-full"></span>
+                    <p class="text-sm text-violet-400 font-semibold"><span lang="pt">NOV 2026 - ATUAL</span><span lang="en">NOV 2026 - PRESENT</span></p>
+                    <h3 class="text-lg font-bold text-white"><span lang="pt">Analista de TI</span><span lang="en">IT Analyst</span> • Medchap</h3>
+                    <p class="mt-1"><span lang="pt">Active Directory, Windows Server e VMware vSphere; documentação e inventário (NetBox, GLPI) e plano de patches e vulnerabilidades (WSUS, GPOs).</span><span lang="en">Active Directory, Windows Server and VMware vSphere; documentation and inventory (NetBox, GLPI) and a patch and vulnerability plan (WSUS, GPOs).</span></p>
+                </li>
+                <li class="ml-6">
+                    <span class="absolute -left-[9px] mt-1.5 w-4 h-4 bg-gray-600 rounded-full"></span>
+                    <p class="text-sm text-gray-400 font-semibold"><span lang="pt">OUT 2025 - SET 2026</span><span lang="en">OCT 2025 - SEP 2026</span></p>
+                    <h3 class="text-lg font-bold text-white"><span lang="pt">Analista de Infraestrutura</span><span lang="en">Infrastructure Analyst</span> • Expresso São Miguel</h3>
+                    <p class="mt-1"><span lang="pt">Rede corporativa de 200+ unidades: observabilidade (Zabbix), Network as Code (Ansible, Nautobot), segurança (Wazuh, CIS) e containers.</span><span lang="en">200+ site corporate network: observability (Zabbix), Network as Code (Ansible, Nautobot), security (Wazuh, CIS) and containers.</span></p>
+                </li>
+                <li class="ml-6">
+                    <span class="absolute -left-[9px] mt-1.5 w-4 h-4 bg-gray-600 rounded-full"></span>
+                    <p class="text-sm text-gray-400 font-semibold"><span lang="pt">FEV 2023 - OUT 2025</span><span lang="en">FEB 2023 - OCT 2025</span></p>
+                    <h3 class="text-lg font-bold text-white"><span lang="pt">Analista Técnico de Redes</span><span lang="en">Technical Network Analyst</span> • Optidata</h3>
+                    <p class="mt-1"><span lang="pt">Referência técnica em redes e cloud privada: migração de clientes de AWS para VMware, threat intelligence, automação e alta disponibilidade.</span><span lang="en">Technical lead for networks and private cloud: AWS to VMware client migrations, threat intelligence, automation and high availability.</span></p>
+                </li>
+                <li class="ml-6">
+                    <span class="absolute -left-[9px] mt-1.5 w-4 h-4 bg-gray-600 rounded-full"></span>
+                    <p class="text-sm text-gray-400 font-semibold"><span lang="pt">DEZ 2019 - JAN 2023</span><span lang="en">DEC 2019 - JAN 2023</span></p>
+                    <h3 class="text-lg font-bold text-white">Mhnet Telecom</h3>
+                    <p class="mt-1"><span lang="pt">Analista de Infraestrutura (BRAS, PPPoE, automação Python, PostgreSQL), Analista de NOC 24x7 (BGP, MPLS, OSPF, SLAs agressivos de clientes VIP) e Suporte Técnico (FTTH/GPON).</span><span lang="en">Infrastructure Analyst (BRAS, PPPoE, Python automation, PostgreSQL), 24x7 NOC Analyst (BGP, MPLS, OSPF, tight VIP client SLAs) and Technical Support (FTTH/GPON).</span></p>
+                </li>
+            </ol>
+        </div>
+    </section>
 
-    <script>
-        // --- LÓGICA DE TRADUÇÃO ---
-        const translations = {
-            en: {
-                // Nav
-                nav_about: "About",
-                nav_projects: "Projects",
-                nav_experience: "Experience",
-                nav_contact: "Contact",
-                nav_about_mobile: "About",
-                nav_projects_mobile: "Projects",
-                nav_experience_mobile: "Experience",
-                nav_contact_mobile: "Contact",
-                // Hero
-                hero_subtitle: "Systems & Network Engineer • Security • Automation",
-                // About
-                about_title: "About Me",
-                about_p1: "Systems and Network Engineer with 5 years of experience, passionate about building and securing resilient infrastructures. My focus is on combining expertise in networking, security, and virtualization with the power of automation to solve complex problems and deliver high-impact results.",
-                about_p2: "With hands-on experience in Windows and Linux environments, Active Directory management, and script development in Python and Shell, I seek challenges where I can apply my skills to create safer, smarter, and more efficient infrastructures.",
-                // Projects
-                projects_title: "Featured Projects",
-                p1_title: "Threat Intelligence System with Honeypot",
-                p1_problem_label: "Problem:",
-                p1_problem_desc: "The process of blocking malicious IPs was manual, reactive, and ineffective, requiring individual updates on multiple firewalls and leaving the network vulnerable to new threats.",
-                p1_solution_label: "Solution:",
-                p1_solution_desc: "I developed an automated system that uses a honeypot to capture attackers, processes the data with scripts, enriches it with public reputation lists, and distributes a unified blacklist to all network firewalls via API, reducing response time from hours to minutes.",
-                p2_title: "OpenVPN Provisioning Automation",
-                p2_problem_label: "Problem:",
-                p2_problem_desc: "Creating new OpenVPN users on pfSense was a manual, time-consuming, and error-prone process, impacting the team's agility.",
-                p2_solution_label: "Solution:",
-                p2_solution_desc: "I created a set of Shell scripts that automates the entire user lifecycle, from creation in pfSense and certificate generation to client package export, ensuring secure and almost instantaneous provisioning.",
-                // Experience
-                experience_title: "Professional Experience",
-                exp1_date: "FEB 2023 - PRESENT",
-                exp1_title: "Technical Network Analyst at Optidata",
-                exp1_li1: "Architecting proactive security solutions, including honeypots and Threat Intelligence systems.",
-                exp1_li2: "Managing Windows Server environments, Active Directory, LDAP, and Radius for service authentication.",
-                exp1_li3: "Automating infrastructure processes with Python and Shell Script.",
-                exp1_li4: "Developing full-stack monitoring dashboards (React, Node.js).",
-                exp2_date: "FEB 2022 - JAN 2023",
-                exp2_title: "System Analyst at Mhnet Telecom",
-                exp2_li1: "Developing automations in Python to optimize internal processes.",
-                exp2_li2: "Managing and analyzing PostgreSQL databases.",
-                // Contact
-                contact_title: "Let's talk?",
-                contact_desc: "I am looking for new challenges and ready to add value to your team. Contact me to discuss how my skills can benefit your company.",
-                contact_button: "Send Email",
-                // Footer
-                footer_text: "© 2025 Leonardo Marx. Built with HTML & Tailwind CSS."
-            },
-            pt: {
-                // Nav
-                nav_about: "Sobre",
-                nav_projects: "Projetos",
-                nav_experience: "Experiência",
-                nav_contact: "Contato",
-                nav_about_mobile: "Sobre",
-                nav_projects_mobile: "Projetos",
-                nav_experience_mobile: "Experiência",
-                nav_contact_mobile: "Contato",
-                // Hero
-                hero_subtitle: "Engenheiro de Sistemas e Redes • Segurança • Automação",
-                // About
-                about_title: "Sobre Mim",
-                about_p1: "Engenheiro de Sistemas e Redes com 5 anos de experiência, apaixonado por construir e proteger infraestruturas resilientes. Meu foco é combinar expertise em redes, segurança e virtualização com o poder da automação para resolver problemas complexos e entregar resultados de alto impacto.",
-                about_p2: "Com experiência prática em ambientes Windows e Linux, gestão de Active Directory e desenvolvimento de scripts em Python e Shell, busco desafios onde possa aplicar minhas habilidades para criar infraestruturas mais seguras, inteligentes e eficientes.",
-                // Projects
-                projects_title: "Projetos em Destaque",
-                p1_title: "Sistema de Threat Intelligence com Honeypot",
-                p1_problem_label: "Problema:",
-                p1_problem_desc: "O processo de bloqueio de IPs maliciosos era manual, reativo e ineficaz, exigindo atualização individual em múltiplos firewalls e deixando a rede vulnerável a novas ameaças.",
-                p1_solution_label: "Solução:",
-                p1_solution_desc: "Desenvolvi um sistema automatizado que utiliza um honeypot para capturar atacantes, processa os dados com scripts, enriquece com listas públicas e distribui uma blacklist unificada para todos os firewalls da rede via API, reduzindo o tempo de resposta de horas para minutos.",
-                p2_title: "Automação de Provisionamento OpenVPN",
-                p2_problem_label: "Problema:",
-                p2_problem_desc: "A criação de novos usuários de VPN no pfSense era um processo manual, demorado e propenso a erros de configuração, impactando a agilidade da equipe.",
-                p2_solution_label: "Solução:",
-                p2_solution_desc: "Criei um conjunto de scripts em Shell que automatiza todo o ciclo de vida do usuário, desde a criação no pfSense e a geração de certificados até a exportação do pacote de cliente, garantindo um provisionamento seguro e quase instantâneo.",
-                // Experience
-                experience_title: "Experiência Profissional",
-                exp1_date: "FEV 2023 - PRESENTE",
-                exp1_title: "Technical Network Analyst na Optidata",
-                exp1_li1: "Arquitetura de soluções de segurança proativa, incluindo honeypots e sistemas de Threat Intelligence.",
-                exp1_li2: "Gestão de ambientes Windows Server, Active Directory, LDAP e Radius para autenticação de serviços.",
-                exp1_li3: "Automação de processos de infraestrutura com Python e Shell Script.",
-                exp1_li4: "Desenvolvimento de dashboards de monitoramento full-stack (React, Node.js).",
-                exp2_date: "FEV 2022 - JAN 2023",
-                exp2_title: "Analista de Sistema na Mhnet Telecom",
-                exp2_li1: "Desenvolvimento de automações em Python para otimização de processos internos.",
-                exp2_li2: "Gerenciamento e análise de bases de dados PostgreSQL.",
-                // Contact
-                contact_title: "Vamos conversar?",
-                contact_desc: "Estou buscando novos desafios e pronto para agregar valor à sua equipe. Entre em contato para discutirmos como minhas habilidades podem beneficiar sua empresa.",
-                contact_button: "Enviar Email",
-                // Footer
-                footer_text: "© 2025 Leonardo Marx. Construído com HTML e Tailwind CSS."
-            }
-        };
+    <!-- Skills -->
+    <section id="skills" class="py-16 bg-gray-800/40">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white">Skills</h2>
+            <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5"><h3 class="font-semibold text-white mb-2">Cloud & CI/CD</h3><p>Google Cloud Run, Artifact Registry, Workload Identity, AWS EC2/RDS, Railway, GitHub Actions, Docker, Kubernetes</p></div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5"><h3 class="font-semibold text-white mb-2">Networking</h3><p>BGP, OSPF, MPLS, VLANs, IPSec/OpenVPN, MikroTik/RouterOS, pfSense, Layer 3, FTTH/GPON</p></div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5"><h3 class="font-semibold text-white mb-2">Automation / IaC</h3><p>Ansible, Python, Shell, Nautobot, NetBox, React/Node.js</p></div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5"><h3 class="font-semibold text-white mb-2">Observability</h3><p>Zabbix, SNMP, Wazuh, <span lang="pt">dashboards de NOC</span><span lang="en">NOC dashboards</span></p></div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5"><h3 class="font-semibold text-white mb-2"><span lang="pt">Sistemas</span><span lang="en">Systems</span></h3><p>Linux (Rocky), Windows Server, Active Directory, VMware vSphere</p></div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5"><h3 class="font-semibold text-white mb-2"><span lang="pt">Segurança</span><span lang="en">Security</span></h3><p>CIS (OpenSCAP), EDR, CVE management, threat intelligence, LGPD</p></div>
+            </div>
+            <div class="mt-10 grid md:grid-cols-2 gap-6 text-sm">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                    <h3 class="font-semibold text-white mb-2"><span lang="pt">Certificações</span><span lang="en">Certifications</span></h3>
+                    <p>MTCNA • MTCRE • MTCTCE (MikroTik)</p>
+                </div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                    <h3 class="font-semibold text-white mb-2"><span lang="pt">Formação e idiomas</span><span lang="en">Education & languages</span></h3>
+                    <p><span lang="pt">Tecnólogo em Redes de Computadores, Unochapecó (previsão 2027). Português nativo, inglês avançado (C1).</span><span lang="en">Technologist degree in Computer Networks, Unochapecó (expected 2027). Native Portuguese, advanced English (C1).</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        const setLanguage = (lang) => {
-            document.querySelectorAll('[data-lang-key]').forEach(element => {
-                const key = element.dataset.langKey;
-                if (translations[lang] && translations[lang][key]) {
-                    element.textContent = translations[lang][key];
-                }
-            });
-            document.documentElement.lang = lang;
-            localStorage.setItem('language', lang);
-            
-            // Atualiza a classe 'active' nos botões
-            document.querySelectorAll('.lang-switch button').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.lang === lang);
-            });
-        };
+    <!-- Contact -->
+    <section id="contato" class="py-20 text-center">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-white"><span lang="pt">Vamos conversar?</span><span lang="en">Let's talk?</span></h2>
+            <p class="mt-4 text-lg text-gray-400"><span lang="pt">Aberto a vagas de SRE, Platform e Network Engineering (remoto ou híbrido).</span><span lang="en">Open to SRE, Platform and Network Engineering roles (remote or hybrid).</span></p>
+            <a href="mailto:nfl.leonardo@gmail.com" class="inline-block mt-8 bg-violet-600 hover:bg-violet-700 text-white font-bold text-lg px-8 py-4 rounded-lg shadow-lg shadow-violet-500/30"><span lang="pt">Enviar e-mail</span><span lang="en">Send email</span></a>
+        </div>
+    </section>
+</main>
 
-        // Event listeners para os botões de idioma
-        document.querySelectorAll('.lang-switch button').forEach(btn => {
-            btn.addEventListener('click', (event) => {
-                setLanguage(event.target.dataset.lang);
-            });
-        });
+<footer class="border-t border-gray-800 py-8 text-center text-sm text-gray-500">
+    © <span id="year"></span> Leonardo Marx
+</footer>
 
-        // Define o idioma inicial com base no localStorage ou no navegador
-        const initialLang = localStorage.getItem('language') || (navigator.language.startsWith('pt') ? 'pt' : 'en');
-        setLanguage(initialLang);
+<script>
+    const root = document.documentElement;
+    function setLang(lang) {
+        root.dataset.lang = lang;
+        root.lang = lang === 'pt' ? 'pt-BR' : 'en';
+        document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === lang));
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(saved || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en'));
+    document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 
-        // --- LÓGICA DO MENU MOBILE ---
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    </script>
+    const menu = document.getElementById('menu');
+    document.getElementById('menu-btn').addEventListener('click', () => menu.classList.toggle('hidden'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
